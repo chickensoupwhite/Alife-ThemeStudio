@@ -60,6 +60,7 @@ ChickenSoup.ThemeStudio/
 ├── LocalAudioServer.cs
 ├── WindowChromeService.cs
 ├── HostBridgeService.cs
+├── HostThemePreference.cs
 ├── GlobalHotkeyService.cs
 ├── QuickOverlayService.cs
 ├── ChatStatisticsAdapter.cs
@@ -84,6 +85,7 @@ ChickenSoup.ThemeStudio/
 
 ## 版本记录
 
+- **v1.0.14**（2027-01-02）：全面对齐 Alife v5.8.6 客户端新接口与主题令牌——新增 `SettingsItem`（系统扩展设置）与 `CharacterCreationOption`（如预设角色，复用 `ClientDataStore.CreateCharacterAsync` 完整事务）官方扩展位挂载；对齐「保存到全局」明确提示并取消仅当前角色独立覆盖；补全全部 65 个新版 `--alife-*` 语义令牌映射并修正主题工坊开启时原生弹窗/抽屉的 `color-scheme` 选择器作用域；新增 [HostThemePreference.cs](file:///c:/Users/Administrator/Desktop/alife/ChickenSoup.ThemeStudio/HostThemePreference.cs) 适配 `UIThemeSystem` 8 套多主题与同极性无损保护（向下兼容旧版 `IsDark`/`SetDark`）。
 - **v1.0.13**（2027-01-02）：适配 Alife v5.8.6+ 新拆出的 `Alife.Function.Neighbor`（邻里通讯 v5.0.0）世界群聊插件，优先反射对接 `NeighborService.SendFromUser` 与 `GroupChatLog.Changed` 实时刷新且不重复记账，保留对旧版 `Alife.Function.VirtualWorld` 的向下兼容，并同步更新前端世界群聊状态检测与引导文案。
 - **v1.0.12**（2027-01-01）：新增「同皮肤极简快捷悬浮对话窗」（`GlobalHotkeyService` + `QuickOverlayService` + `quick-chat.html`），支持全局热键 `Alt+Space` 鼠标多屏锚定呼出、跟随六套主题换肤、置顶与多角色切换、展开至主窗、`Esc` 隐藏、`60ms` 流式对话同步与 `IME` 安全提交，并在系统配置页提供开关、快捷键自定义与一键呼出测试；修复透明 WebView2 宿主非 UI 线程反射刷新与窗口释放导致的 `TargetInvocationException`。
 - **v1.0.11**（2026-12-31）：修复独立壳嵌套在 `#app/.overlay-layer` 内时 `syncTokenStatsDock` 误隐停靠锚点导致 `1chuxin.TokenStats` 用量圆环消失的回归问题，并适配 `TokenStats v5.1.0`。
