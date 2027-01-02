@@ -25,7 +25,7 @@ Alife 客户端的独立前端壳插件：在不破坏宿主核心组件与服�
 4. **全覆盖原版页面与实用增强**
    - **对话与手札**：60ms 节拍增量流式气泡更新、折叠思考条、节拍器输入态、消息前缀/最大条数/展开思考/清理视图、回到最新消息、附件草稿分角色保存、图片悬停预览、上传与 `Ctrl+V` 粘贴文件/截图、气泡本地图片直显与大图灯箱（支持兼容 `ChickenSoup.ChatInputAttach`）。
    - **对话历史**：全部/对话/提示/记忆筛选、`[记忆存档]` 标记、单条编辑/删除，以及**关键词搜索与导出 Markdown**。
-   - **世界群聊**：运行时无硬依赖发现 `Alife.Function.VirtualWorld`，支持群聊消息查看、广播发送与清空。
+   - **世界群聊**：运行时无硬依赖优先对接 `Alife.Function.Neighbor`（邻里通讯）并向下兼容旧版 `Alife.Function.VirtualWorld`，支持群聊消息查看、广播发送与清空。
    - **角色设定与功能模块**：基础档案读写、激活/停止/打断/删除、两列模块卡片网格（卡片右上角紧凑拨杆直接启停角色模块）+ 右侧滑出宽抽屉 `AutoFormUI` 参数编辑台。
    - **第三方扩展承接**：自动发现 `[CharacterMenu]` 与 `[SystemMenu]` 扩展（含自定义 `EditorUI`），通过宿主 `<DynamicComponent>` + `PluginErrorBoundary` 安全挂载；适配 `[GlobalUI]` 浮层与 `1chuxin.TokenStats` 顶栏停靠。
    - **插件工坊与系统管理**：插件市场（12 条分页/筛选/排序/详情抽屉/版本切换/批量操作/一键升级/安全须知）、插件环境（同步/重编/打开目录/快捷卸载）、全局模块中心、系统配置（含「主题工坊设置」分组）、界面管理、镜像配置、7 步初始引导与实时日志（支持复制全部）。
@@ -80,10 +80,11 @@ ChickenSoup.ThemeStudio/
 ## 部署与兼容性说明
 
 - 仅需将 `.cs`、`manifest.json`、`README.md` 与 `Resources/` 目录放置于 `<Alife 客户端目录>/storage/Plugins/ChickenSoup.ThemeStudio`（请勿放入 `.csproj`、`bin/`、`obj/`）。
-- 兼容 Alife `net10.0`（含 v5.8.1–v5.8.3+）客户端插件体系；若客户端曾编译过旧版本缓存，部署后请在「插件环境」点击「清除并重新编译所有插件」或清理 `Runtime/CompiledPlugins/ChickenSoup.ThemeStudio.*`。
+- 兼容 Alife `net10.0`（含 v5.8.1–v5.8.6+）客户端插件体系；若客户端曾编译过旧版本缓存，部署后请在「插件环境」点击「清除并重新编译所有插件」或清理 `Runtime/CompiledPlugins/ChickenSoup.ThemeStudio.*`。
 
 ## 版本记录
 
+- **v1.0.13**（2027-01-02）：适配 Alife v5.8.6+ 新拆出的 `Alife.Function.Neighbor`（邻里通讯 v5.0.0）世界群聊插件，优先反射对接 `NeighborService.SendFromUser` 与 `GroupChatLog.Changed` 实时刷新且不重复记账，保留对旧版 `Alife.Function.VirtualWorld` 的向下兼容，并同步更新前端世界群聊状态检测与引导文案。
 - **v1.0.12**（2027-01-01）：新增「同皮肤极简快捷悬浮对话窗」（`GlobalHotkeyService` + `QuickOverlayService` + `quick-chat.html`），支持全局热键 `Alt+Space` 鼠标多屏锚定呼出、跟随六套主题换肤、置顶与多角色切换、展开至主窗、`Esc` 隐藏、`60ms` 流式对话同步与 `IME` 安全提交，并在系统配置页提供开关、快捷键自定义与一键呼出测试；修复透明 WebView2 宿主非 UI 线程反射刷新与窗口释放导致的 `TargetInvocationException`。
 - **v1.0.11**（2026-12-31）：修复独立壳嵌套在 `#app/.overlay-layer` 内时 `syncTokenStatsDock` 误隐停靠锚点导致 `1chuxin.TokenStats` 用量圆环消失的回归问题，并适配 `TokenStats v5.1.0`。
 - **v1.0.10**（2026-12-29）：优化原生媒体/附件反射与消息级缓存及大文本截断预览，修复流式水合竞态、附件共存、路径剥离、历史并发校验与插件热重载清理。
